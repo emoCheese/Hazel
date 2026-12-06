@@ -7,7 +7,10 @@ extern Hazel::Application* Hazel::CreateApplication();
 
 int main(int argc, char* argv[])
 {
-	std::printf("Hazel Engine\n");
+	Hazel::Log::Init();
+
+	HZ_CORE_INFO("Inititalized Log");
+	HZ_WARN("Hello");
 	auto app = Hazel::CreateApplication();
 	app->Run();
 

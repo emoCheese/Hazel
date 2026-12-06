@@ -3,7 +3,6 @@
 
 
 #include "Hazel/Appliaction.h"
-
-
+#include "Hazel/Log.h"
 
 #include "Hazel/EntryPoint.h"
