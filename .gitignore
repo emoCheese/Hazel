@@ -428,3 +428,6 @@ FodyWeavers.xsd
 
 bin/
 bin-int/
+*.vcxproj
+*.vcxproj.filters
+*.sln
