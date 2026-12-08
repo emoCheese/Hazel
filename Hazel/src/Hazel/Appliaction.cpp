@@ -1,5 +1,6 @@
-﻿#include "Appliaction.h"
-
+﻿#include "hzpch.h"
+#include "Appliaction.h"
+#include "Events/ApplicationEvent.h"
 
 namespace Hazel {
 
@@ -7,6 +8,7 @@ namespace Hazel {
 
 Application::Application()
 {
+	m_Window = std::unique_ptr<Window>(Window::Create());
 }
 
 Application::~Application()
@@ -15,6 +17,9 @@ Application::~Application()
 
 void Application::Run()
 {
+	while (m_Running) {
+		m_Window->OnUpdate();
+	}
 }
 
 }
