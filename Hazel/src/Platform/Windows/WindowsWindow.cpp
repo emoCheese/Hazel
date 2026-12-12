@@ -4,7 +4,9 @@
 #include <Hazel/Events/ApplicationEvent.h>
 #include <Hazel/Events/KeyEvent.h>
 #include <Hazel/Events/MouseEvent.h>
+
 #include "GLFW/glfw3.h"
+#include <glad/glad.h>
 
 namespace Hazel {
 
@@ -54,6 +56,9 @@ void WindowsWindow::Init(const WindowProps& props)
 	}
 	m_Window = glfwCreateWindow((int)props.Width, (int)props.Height, m_Data.Title.c_str(), nullptr, nullptr);
 	glfwMakeContextCurrent(m_Window);
+	int stat = gladLoadGLLoader((GLADloadproc)glfwGetProcAddress);
+
+	HZ_CORE_ASSERT(stat, "Failed to initialize Glad");
 
 	glfwSetWindowUserPointer(m_Window, &m_Data);
 	SetVSync(true);

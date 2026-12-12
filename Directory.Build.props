@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <!--
+    本仓库的第三方依赖（GLFW、spdlog）都放在 Hazel/vendor 下，不使用 vcpkg。
+
+    如果本机执行过 `vcpkg integrate install`（classic 模式），vcpkg 会把
+    installed/<triplet>/lib/*.lib 自动追加到每个 MSBuild C++ 工程的链接命令里。
+    当 vcpkg 里装过 glfw3 时，其中的 glfw3dll.lib 是「动态版 glfw3」的导入库，
+    它会先于项目自带的静态 GLFW.lib 解析 glfwInit/glfwCreateWindow 等符号，
+    最终产物就会依赖 glfw3.dll，运行时因找不到该 DLL 而启动失败。
+
+    在这里统一关闭 vcpkg 集成，保证本仓库在任何机器上都用 vendor 里的静态 GLFW。
+  -->
+  <PropertyGroup>
+    <VcpkgEnabled>false</VcpkgEnabled>
+  </PropertyGroup>
+</Project>

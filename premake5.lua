@@ -13,8 +13,10 @@ outputdir = "%{cfg.buildcfg}-%{cfg.system}-%{cfg.architecture}"
 
 IncludeDir = {}
 IncludeDir["GLFW"] = "Hazel/vendor/GLFW/include"
-
+IncludeDir["Glad"] = "Hazel/vendor/Glad/include"
 include "Hazel/vendor/GLFW"
+include "Hazel/vendor/Glad"
+
 
 -- GLFW 是作为静态库链接进 Hazel 的，CRT 必须与 Hazel/Sandbox 一致（/MT）。
 -- 上游 GLFW 的 premake5.lua 使用 staticruntime "off"（/MD），一旦 GLFW.lib
@@ -45,12 +47,14 @@ project "Hazel"
 	{
 		"%{prj.name}/src",
 		"%{prj.name}/vendor/spdlog/include",
-		"%{IncludeDir.GLFW}"
+		"%{IncludeDir.GLFW}",
+		"%{IncludeDir.Glad}",
 	}
 
 	links 
 	{
 		"GLFW",
+		"Glad",
 		"opengl32.lib",
 	}
 
@@ -66,6 +70,7 @@ project "Hazel"
 			"HZ_PLATFORM_WINDOWS",
 			"HZ_BUILD_DLL",
 			"HZ_ENABLE_ASSERTS",
+			"GLFW_INCLUDE_NONE",
 		}
 
 
@@ -80,8 +85,8 @@ project "Hazel"
 		defines "HZ_DEBUG"
 		buildoptions 
 		{
-			"/MDd"
-			"/utf-8" 
+			"/MDd",
+			"/utf-8",
 		}
 		symbols "On"
 
@@ -89,8 +94,8 @@ project "Hazel"
 		defines "HZ_Release"
 		buildoptions
 		{
-			"/MD"
-			"/utf-8" 
+			"/MD",
+			"/utf-8",
 		}
 		optimize "On"
 
@@ -98,8 +103,8 @@ project "Hazel"
 		defines "HZ_DIST"
 		buildoptions
 		{
-			"/MD"
-			"/utf-8" 
+			"/MD",
+			"/utf-8",
 		}
 		optimize "On"
 	

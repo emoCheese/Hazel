@@ -2,6 +2,7 @@
 #include "Appliaction.h"
 #include "Events/ApplicationEvent.h"
 
+#include <glad/glad.h>
 namespace Hazel {
 
 Application::Application()
@@ -10,6 +11,8 @@ Application::Application()
 	m_Window->SetEventCallback([this](Event& e) {
 		OnEvent(e);
 	});
+
+
 }
 
 Application::~Application()
