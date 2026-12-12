@@ -9,6 +9,7 @@ using KeyCode = int;
 class KeyEvent : public Event
 {
 public:
+	virtual ~KeyEvent() = default;
 	KeyCode GetKeyCode() const { return m_KeyCode; }
 
 	EVENT_CLASS_CATEGORY(EventCategoryKeyboard | EventCategoryInput)
@@ -23,6 +24,7 @@ protected:
 class KeyPressedEvent : public KeyEvent
 {
 public:
+	virtual ~KeyPressedEvent() = default;
 	KeyPressedEvent(const KeyCode keycode, bool isRepeat = false)
 		: KeyEvent(keycode), m_IsRepeat(isRepeat) {
 	}
@@ -42,6 +44,7 @@ private:
 class KeyReleasedEvent : public KeyEvent
 {
 public:
+	virtual ~KeyReleasedEvent() = default;
 	KeyReleasedEvent(const KeyCode keycode)
 		: KeyEvent(keycode) {
 	}
@@ -57,6 +60,7 @@ public:
 class KeyTypedEvent : public KeyEvent
 {
 public:
+	virtual ~KeyTypedEvent() = default;
 	KeyTypedEvent(const KeyCode keycode)
 		: KeyEvent(keycode) {
 	}

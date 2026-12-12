@@ -16,6 +16,13 @@ IncludeDir["GLFW"] = "Hazel/vendor/GLFW/include"
 
 include "Hazel/vendor/GLFW"
 
+-- GLFW 是作为静态库链接进 Hazel 的，CRT 必须与 Hazel/Sandbox 一致（/MT）。
+-- 上游 GLFW 的 premake5.lua 使用 staticruntime "off"（/MD），一旦 GLFW.lib
+-- 真正被链接进来，就会因为 /MD 与 /MT 混用而报 LNK2019
+-- （__imp_realloc、__imp_strncpy、__imp__wassert 等）。
+project "GLFW"
+	staticruntime "On"
+
 project "Hazel"
 	location "Hazel"
 	kind "SharedLib"
@@ -44,7 +51,7 @@ project "Hazel"
 	links 
 	{
 		"GLFW",
-		"opengl32.lib"
+		"opengl32.lib",
 	}
 
 
@@ -52,11 +59,6 @@ project "Hazel"
 		cppdialect "C++20"
 		staticruntime "On"
 		systemversion "latest"
-
-		buildoptions 
-		{ 
-			"/utf-8" 
-		}
 
 
 		defines
@@ -76,14 +78,29 @@ project "Hazel"
 
 	filter "configurations:Debug"
 		defines "HZ_DEBUG"
+		buildoptions 
+		{
+			"/MDd"
+			"/utf-8" 
+		}
 		symbols "On"
 
 	filter "configurations:Release"
 		defines "HZ_Release"
+		buildoptions
+		{
+			"/MD"
+			"/utf-8" 
+		}
 		optimize "On"
 
 	filter "configurations:Dist"
 		defines "HZ_DIST"
+		buildoptions
+		{
+			"/MD"
+			"/utf-8" 
+		}
 		optimize "On"
 	
 	

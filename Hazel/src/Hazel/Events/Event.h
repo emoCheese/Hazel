@@ -31,9 +31,10 @@ enum EventCategory
 
 class Event
 {
-	friend class EventDispather;
+	friend class Application;
+	friend class EventDispatcher;
 public:
-	virtual ~Event() = 0;
+	virtual ~Event() = default;
 
 	virtual EventType GetEventType() const = 0;
 	virtual const char* GetName() const = 0;

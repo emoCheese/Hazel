@@ -4,11 +4,12 @@
 
 namespace Hazel {
 
-
-
 Application::Application()
 {
 	m_Window = std::unique_ptr<Window>(Window::Create());
+	m_Window->SetEventCallback([this](Event& e) {
+		OnEvent(e);
+	});
 }
 
 Application::~Application()
@@ -18,8 +19,46 @@ Application::~Application()
 void Application::Run()
 {
 	while (m_Running) {
+	
+		for (Layer* layer : m_LayerStack) {
+			layer->OnUpdate();
+		}
 		m_Window->OnUpdate();
 	}
+}
+
+void Application::OnEvent(Event& e)
+{
+	EventDispatcher dispatcher(e);
+	dispatcher.Dispatch<WindowCloseEvent>([this](WindowCloseEvent& e) {
+		return OnWindowCloseEvent(e);
+	});
+
+	for (auto it = m_LayerStack.end(); it != m_LayerStack.begin();)
+	{
+		(*--it)->OnEvent(e);
+		if (e.m_Handled) {
+			break;
+		}
+	}
+
+	HZ_CORE_TRACE("{}", e.ToString());
+}
+
+void Application::PushLayer(Layer* layer)
+{
+
+}
+
+void Application::PushOverlay(Layer* overlay)
+{
+
+}
+
+bool Application::OnWindowCloseEvent(WindowCloseEvent& e)
+{
+	m_Running = false;
+	return true;
 }
 
 }
