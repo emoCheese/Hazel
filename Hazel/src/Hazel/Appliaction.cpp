@@ -7,12 +7,12 @@ namespace Hazel {
 
 Application::Application()
 {
+	HZ_CORE_ASSERT(!s_Instacne, "Application already exists!");
+	s_Instacne = this; 
 	m_Window = std::unique_ptr<Window>(Window::Create());
 	m_Window->SetEventCallback([this](Event& e) {
 		OnEvent(e);
 	});
-
-
 }
 
 Application::~Application()
@@ -50,12 +50,14 @@ void Application::OnEvent(Event& e)
 
 void Application::PushLayer(Layer* layer)
 {
-
+	m_LayerStack.PushLayer(layer);
+	layer->OnAttach();
 }
 
 void Application::PushOverlay(Layer* overlay)
 {
-
+	m_LayerStack.PushOverlay(overlay);
+	overlay->OnAttach();
 }
 
 bool Application::OnWindowCloseEvent(WindowCloseEvent& e)

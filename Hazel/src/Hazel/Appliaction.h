@@ -12,12 +12,19 @@ public:
 	Application();
 	virtual ~Application();
 
+	static Application* Get() {
+		return s_Instacne;
+	}
+
+
 	void Run();
 
 	void OnEvent(Event& e);
 
 	void PushLayer(Layer* layer);
 	void PushOverlay(Layer* overlay);
+
+	inline Window& GetWindow() const { return *m_Window; }
 
 private:
 	bool OnWindowCloseEvent(WindowCloseEvent& e);
@@ -27,6 +34,9 @@ private:
 	bool m_Running = true;
 
 	LayerStack m_LayerStack;
+
+private:
+	inline static Application* s_Instacne = nullptr;
 };
 
 

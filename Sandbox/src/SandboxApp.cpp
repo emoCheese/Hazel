@@ -4,7 +4,10 @@
 class Sandbox : public Hazel::Application
 {
 public:
-	Sandbox() = default;
+	Sandbox()
+	{
+		PushLayer(new Hazel::ImGuiLayer());
+	}
 
 	virtual ~Sandbox()
 	{
