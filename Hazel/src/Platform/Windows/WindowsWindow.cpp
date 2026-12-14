@@ -7,6 +7,7 @@
 
 #include "GLFW/glfw3.h"
 #include <glad/glad.h>
+#include "Hazel/Input.h"
 
 namespace Hazel {
 
@@ -64,6 +65,9 @@ void WindowsWindow::Init(const WindowProps& props)
 	SetVSync(true);
 
 	
+	
+	
+	
 	// Set GLFW callbacks
 	glfwSetWindowSizeCallback(m_Window, [](GLFWwindow* window, int width, int height)
 	{
@@ -111,12 +115,12 @@ void WindowsWindow::Init(const WindowProps& props)
 	});
 	
 	glfwSetCharCallback(m_Window, [](GLFWwindow* window, unsigned int keycode)
-		{
-			WindowData& data = *(static_cast<WindowData*>(glfwGetWindowUserPointer(window)));
+	{
+		WindowData& data = *(static_cast<WindowData*>(glfwGetWindowUserPointer(window)));
 
-			KeyTypedEvent event(keycode);
-			data.EventCallback(event);
-		});
+		KeyTypedEvent event(keycode);
+		data.EventCallback(event);
+	});
 
 	glfwSetMouseButtonCallback(m_Window, [](GLFWwindow* window, int button, int action, int mods)
 	{

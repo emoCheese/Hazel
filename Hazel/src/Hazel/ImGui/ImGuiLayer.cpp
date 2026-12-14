@@ -1,10 +1,10 @@
-#include "hzpch.h"
+﻿#include "hzpch.h"
 #include "ImGuiLayer.h"
 #include "backends/imgui_impl_opengl3.h"
 #include "imgui.h"
 #include "GLFW/glfw3.h"
 #include "Hazel/Appliaction.h"
-
+#include <glad/glad.h>
 namespace Hazel {
 
 ImGuiLayer::ImGuiLayer()
@@ -83,6 +83,116 @@ void ImGuiLayer::OnUpdate()
 
 void ImGuiLayer::OnEvent(Event& e)
 {
+	EventDispatcher dispatcher(e);
+	dispatcher.Dispatch<MouseButtonPressedEvent>([this](Event& e) { 
+		return OnMouseButtonPressedEvent(static_cast<MouseButtonPressedEvent&>(e));
+	});
+
+	dispatcher.Dispatch<MouseButtonReleasedEvent>([this](Event& e) {
+		return OnMouseButtonReleasedEvent(static_cast<MouseButtonReleasedEvent&>(e));
+	});
+
+	dispatcher.Dispatch<MouseMovedEvent>([this](Event& e) {
+		return OnMouseMoveEvent(static_cast<MouseMovedEvent&>(e));
+	});
+
+	dispatcher.Dispatch<MouseScrolledEvent>([this](Event& e) {
+		return OnMouseScrolledEvent(static_cast<MouseScrolledEvent&>(e));
+	});
+
+	dispatcher.Dispatch<KeyPressedEvent>([this](Event& e) {
+		return OnKeyPressedEvent(static_cast<KeyPressedEvent&>(e));
+	});
+
+	dispatcher.Dispatch<KeyReleasedEvent>([this](Event& e) {
+		return OnKeyReleasedEvent(static_cast<KeyReleasedEvent&>(e));
+	});
+
+	dispatcher.Dispatch<KeyTypedEvent>([this](Event& e) {
+		return OnKeyTypedEvent(static_cast<KeyTypedEvent&>(e));
+	});
+
+	dispatcher.Dispatch<WindowResizeEvent>([this](Event& e) {
+		return OnWindowResizeEvent(static_cast<WindowResizeEvent&>(e));
+	});
+
+}
+
+bool Hazel::ImGuiLayer::OnMouseButtonPressedEvent(MouseButtonPressedEvent& e)
+{
+	ImGuiIO& io = ImGui::GetIO();
+
+	io.MouseDown[e.GetMouseButton()] = true;
+
+	return false;
+}
+
+bool ImGuiLayer::OnMouseButtonReleasedEvent(MouseButtonReleasedEvent& e)
+{
+	ImGuiIO& io = ImGui::GetIO();
+
+	io.MouseDown[e.GetMouseButton()] = false;
+
+	return false;
+}
+
+bool ImGuiLayer::OnMouseMoveEvent(MouseMovedEvent& e)
+{
+	ImGuiIO& io = ImGui::GetIO();
+	io.MousePos = ImVec2(e.GetX(), e.GetY());
+
+	return false;
+}
+
+bool ImGuiLayer::OnMouseScrolledEvent(MouseScrolledEvent& e)
+{
+	ImGuiIO& io = ImGui::GetIO();
+	io.MouseWheelH += e.GetXOffset();
+	io.MouseWheel += e.GetYOffset();
+
+	return false;
+}
+
+bool ImGuiLayer::OnKeyPressedEvent(KeyPressedEvent& e)
+{
+	ImGuiIO& io = ImGui::GetIO();
+
+	io.KeysDown[e.GetKeyCode()] = true;
+
+	io.KeyCtrl = io.KeysDown[GLFW_KEY_LEFT_CONTROL] || io.KeysDown[GLFW_KEY_RIGHT_CONTROL];
+	io.KeyAlt = io.KeysDown[GLFW_KEY_LEFT_ALT] || io.KeysDown[GLFW_KEY_RIGHT_ALT];
+	io.KeyShift = io.KeysDown[GLFW_KEY_LEFT_SHIFT] || io.KeysDown[GLFW_KEY_RIGHT_SHIFT];
+	io.KeySuper = io.KeysDown[GLFW_KEY_LEFT_SUPER] || io.KeysDown[GLFW_KEY_RIGHT_SUPER];
+
+	return false;
+}
+
+bool ImGuiLayer::OnKeyReleasedEvent(KeyReleasedEvent& e)
+{
+	ImGuiIO& io = ImGui::GetIO();
+	io.KeysDown[e.GetKeyCode()] = false;
+	return false;
+}
+
+bool ImGuiLayer::OnKeyTypedEvent(KeyTypedEvent& e)
+{
+	ImGuiIO& io = ImGui::GetIO();
+	int keycode = e.GetKeyCode();
+	if (keycode > 0 && keycode < 0x10000) {
+		io.AddInputCharacter((unsigned short)keycode);
+	}
+	return false;
+}
+
+bool ImGuiLayer::OnWindowResizeEvent(WindowResizeEvent& e)
+{
+	ImGuiIO& io = ImGui::GetIO();
+
+	io.DisplaySize = ImVec2(e.GetWidth(), e.GetHeight());
+	io.DisplayFramebufferScale = ImVec2(1.0f, 1.0f);
+
+	glViewport(0, 0, e.GetWidth(), e.GetHeight());
+	return false;
 }
 
 }

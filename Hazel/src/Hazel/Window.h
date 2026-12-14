@@ -38,6 +38,7 @@ public:
 
 	virtual void* GetNativeWindow() const = 0;
 
+
 	// 根据不同平台各自创建
 	static Window* Create(const WindowProps& props = WindowProps());
 };

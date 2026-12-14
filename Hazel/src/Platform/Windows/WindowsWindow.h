@@ -6,7 +6,7 @@ struct GLFWwindow;
 
 namespace Hazel {
 
-class WindowsWindow : public Window
+class WindowsWindow final : public Window
 {
 public:
 	WindowsWindow(const WindowProps& props);
@@ -22,7 +22,7 @@ public:
 	void SetVSync(bool enabled) override;
 	bool IsVSync() const override;
 
-	virtual void* GetNativeWindow() const { return m_Window; }
+	inline virtual void* GetNativeWindow() const override { return m_Window; }
 private:
 	virtual void Init(const WindowProps& props);
 	virtual void Shutdown();

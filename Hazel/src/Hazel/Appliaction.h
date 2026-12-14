@@ -12,6 +12,7 @@ public:
 	Application();
 	virtual ~Application();
 
+	// s_Instance 是静态的，不代表 Application 是单例类，但在 Application 构造后才能调用，否则返回 nullptr
 	static Application* Get() {
 		return s_Instacne;
 	}
@@ -35,12 +36,12 @@ private:
 
 	LayerStack m_LayerStack;
 
-private:
+protected:
 	inline static Application* s_Instacne = nullptr;
 };
 
 
-Application* CreateApplication();
+extern Application* CreateApplication();
 
 
 }
