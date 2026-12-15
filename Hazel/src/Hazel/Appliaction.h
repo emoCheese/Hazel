@@ -4,6 +4,7 @@
 #include "Hazel/Events/ApplicationEvent.h"
 #include "LayerStack.h"
 
+
 namespace Hazel {
 
 class HAZEL_API Application
@@ -40,8 +41,7 @@ protected:
 	inline static Application* s_Instacne = nullptr;
 };
 
-
-extern Application* CreateApplication();
+Application* CreateApplication();
 
 
 }
